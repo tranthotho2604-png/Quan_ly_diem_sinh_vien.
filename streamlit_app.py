@@ -17,7 +17,7 @@ df["Tong_ket"] = (
 0.30*df["Diem_giua_ky"]+
 0.50*df["Diem_cuoi_ky"]
 )
-def Xếp_loại(diem):
+def Xep_loai(diem):
     if diem >= 8.5:
      return "Giỏi"
     elif 7.0<= diem < 8.5:
