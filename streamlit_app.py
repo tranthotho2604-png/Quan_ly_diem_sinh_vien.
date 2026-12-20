@@ -13,9 +13,9 @@ data = {
 }
 df = pd.DataFrame(data)
 df["Tổng kết"] = (
-0.20*df["Điểm chuyên cần"]+
-0.30*df["Điểm giữa kỳ"]+
-0.50*df["Điểm cuối kỳ"]
+0.20*df["Diem_chuyen_can"]+
+0.30*df["Diem_giua_ky"]+
+0.50*df["Diem_cuoi_ky"]
 )
 def Xếp_loại(diem):
     if diem >= 8.5:
