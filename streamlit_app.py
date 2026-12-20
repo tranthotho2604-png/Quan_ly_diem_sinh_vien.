@@ -12,7 +12,7 @@ data = {
   "Diem_cuoi_ky": [8.0, 7.5, 9.5, 6.5, 8.0, 9.0, 5.0, 8.5, 9.0, 6.5 ],
 }
 df = pd.DataFrame(data)
-df["Tổng kết"] = (
+df["Tong_ket"] = (
 0.20*df["Diem_chuyen_can"]+
 0.30*df["Diem_giua_ky"]+
 0.50*df["Diem_cuoi_ky"]
@@ -21,12 +21,12 @@ def Xếp_loại(diem):
     if diem >= 8.5:
      return "Giỏi"
     elif 7.0<= diem < 8.5:
-     return " Khá"
+     return "Khá"
     elif 5.0<= diem < 7.0:
-     return " Trung Bình"
+     return "Trung Bình"
     else:
-     return " Yếu"
-df["Xếp loại"] = df["Tổng kết"].apply(Xếp_loại)
+     return "Yếu"
+df["Xep_loai"] = df["Tong_ket"].apply(Xep_loai)
 st.subheader("Bảng điểm sinh viên")
 df_hien_thi = df.rename(columns={
     "Ho_ten": "Họ tên",
