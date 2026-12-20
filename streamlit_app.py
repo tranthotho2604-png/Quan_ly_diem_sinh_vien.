@@ -1,12 +1,10 @@
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
-
 st.set_page_config(page_title="Quản lý điểm sinh viên", layout="wide")
 st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
 import pandas as pd
 import matplotlib.pyplot as plt
-
 data = {
   "Ho_ten": ["Phan Quốc Anh", "Phạm Thị Băng Băng", "Nguyễn Chí Cường", "Trần Quốc Dũng", "Cao Minh Đức", "Võ Gia Huy", "Lê Gia Linh", "Nguyễn Trúc Mai", "Dương Thị Yến Nhi", "Lý Thị Cẩm Thu"],
   "Diem_chuyen_can": [8.0, 7.0, 9.0, 6.0, 8.0, 4.0, 7.0, 5.0, 6.0, 9.0 ],
@@ -43,7 +41,6 @@ diem_tb = df["Tong_ket"].mean()
 sv_cao = df.loc[df["Tong_ket"].idxmax()]
 sv_thap = df.loc[df["Tong_ket"].idxmin()]
 so_dat = int((df["Tong_ket"] >= 5.0).sum())
-
 st.subheader("Thống kê lớp")
 col1, col2, col3, col4 = st.columns(4)
 col1.metric("Điểm trung bình", f"{diem_tb:.2f}")
@@ -53,7 +50,6 @@ col4.metric("Số sinh viên đạt", f"{so_dat}/{len(df)}")
 st.subheader("Tra cứu chi tiết sinh viên")
 ten_chon = st.selectbox("Chọn sinh viên", df["Ho_ten"].tolist())
 sv_chon = df[df["Ho_ten"] == ten_chon].iloc[0]
-
 c1, c2, c3, c4, c5 = st.columns(5)
 c1.metric("Điểm chuyên cần", sv_chon["Diem_chuyen_can"])
 c2.metric("Điểm giữa kỳ", sv_chon["Diem_giua_ky"])
